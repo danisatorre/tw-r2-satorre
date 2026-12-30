@@ -60,7 +60,7 @@ export default function App() {
           ))}
         </div>
 
-        <aside className="space-y-4 self-start lg:sticky lg:top-4">
+        <aside className="space-y-4 self-start lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
           <Resumen
             categorias={categorias}
             piezas={piezas}

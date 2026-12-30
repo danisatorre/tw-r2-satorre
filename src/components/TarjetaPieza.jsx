@@ -10,7 +10,7 @@ export default function TarjetaPieza({ pieza, elegida, onElegir }) {
       type="button"
       onClick={onElegir}
       aria-pressed={elegida}
-      className={`flex flex-col rounded-lg border p-4 text-left ${estilo}`}
+      className={`flex cursor-pointer flex-col rounded-lg border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${estilo}`}
     >
       <span className="font-medium">{pieza.nombre}</span>
       <span className="mt-2 text-sm text-slate-400">{pieza.caracteristicas.join(' · ')}</span>
