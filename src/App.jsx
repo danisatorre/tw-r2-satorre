@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import AvisosCompatibilidad from './components/AvisosCompatibilidad.jsx'
+import Configuraciones from './components/Configuraciones.jsx'
 import Resumen from './components/Resumen.jsx'
 import SeccionCategoria from './components/SeccionCategoria.jsx'
 import categorias from './data/componentes.json'
@@ -7,8 +8,11 @@ import { guardar, leer } from './utils/almacen.js'
 import { comprobarCompatibilidad } from './utils/compatibilidad.js'
 import { calcularPrecios, obtenerPiezas } from './utils/presupuesto.js'
 
+const MAXIMO_GUARDADAS = 3
+
 export default function App() {
   const [seleccion, setSeleccion] = useState(() => leer('tw-r2-seleccion', {}))
+  const [guardadas, setGuardadas] = useState(() => leer('tw-r2-guardadas', []))
 
   const piezas = useMemo(() => obtenerPiezas(categorias, seleccion), [seleccion])
   const precios = useMemo(() => calcularPrecios(piezas), [piezas])
@@ -18,8 +22,21 @@ export default function App() {
     guardar('tw-r2-seleccion', seleccion)
   }, [seleccion])
 
+  useEffect(() => {
+    guardar('tw-r2-guardadas', guardadas)
+  }, [guardadas])
+
   function elegirPieza(idCategoria, idPieza) {
     setSeleccion({ ...seleccion, [idCategoria]: idPieza })
+  }
+
+  function guardarConfiguracion(nombre) {
+    if (guardadas.length >= MAXIMO_GUARDADAS) return
+    setGuardadas([...guardadas, { id: crypto.randomUUID(), nombre, seleccion }])
+  }
+
+  function borrarConfiguracion(id) {
+    setGuardadas(guardadas.filter((c) => c.id !== id))
   }
 
   return (
@@ -51,6 +68,14 @@ export default function App() {
             onReiniciar={() => setSeleccion({})}
           />
           <AvisosCompatibilidad avisos={avisos} />
+          <Configuraciones
+            guardadas={guardadas}
+            maximo={MAXIMO_GUARDADAS}
+            puedeGuardar={Object.keys(seleccion).length > 0}
+            onGuardar={guardarConfiguracion}
+            onCargar={(configuracion) => setSeleccion(configuracion.seleccion)}
+            onBorrar={borrarConfiguracion}
+          />
         </aside>
       </main>
     </div>
