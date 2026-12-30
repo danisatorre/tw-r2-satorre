@@ -1,9 +1,14 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import Resumen from './components/Resumen.jsx'
 import SeccionCategoria from './components/SeccionCategoria.jsx'
 import categorias from './data/componentes.json'
+import { calcularPrecios, obtenerPiezas } from './utils/presupuesto.js'
 
 export default function App() {
   const [seleccion, setSeleccion] = useState({})
+
+  const piezas = useMemo(() => obtenerPiezas(categorias, seleccion), [seleccion])
+  const precios = useMemo(() => calcularPrecios(piezas), [piezas])
 
   function elegirPieza(idCategoria, idPieza) {
     setSeleccion({ ...seleccion, [idCategoria]: idPieza })
@@ -18,15 +23,21 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-10 px-4 py-8">
-        {categorias.map((categoria) => (
-          <SeccionCategoria
-            key={categoria.id}
-            categoria={categoria}
-            idElegida={seleccion[categoria.id]}
-            onElegir={(idPieza) => elegirPieza(categoria.id, idPieza)}
-          />
-        ))}
+      <main className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[1fr_22rem]">
+        <div className="min-w-0 space-y-10">
+          {categorias.map((categoria) => (
+            <SeccionCategoria
+              key={categoria.id}
+              categoria={categoria}
+              idElegida={seleccion[categoria.id]}
+              onElegir={(idPieza) => elegirPieza(categoria.id, idPieza)}
+            />
+          ))}
+        </div>
+
+        <aside className="space-y-4 self-start lg:sticky lg:top-4">
+          <Resumen categorias={categorias} piezas={piezas} precios={precios} />
+        </aside>
       </main>
     </div>
   )
