@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import AvisosCompatibilidad from './components/AvisosCompatibilidad.jsx'
+import Comparador from './components/Comparador.jsx'
 import Configuraciones from './components/Configuraciones.jsx'
 import FiltroGama from './components/FiltroGama.jsx'
 import Resumen from './components/Resumen.jsx'
@@ -62,6 +63,7 @@ export default function App() {
               onElegir={(idPieza) => elegirPieza(categoria.id, idPieza)}
             />
           ))}
+          {guardadas.length >= 2 && <Comparador categorias={categorias} guardadas={guardadas} />}
         </div>
 
         <aside className="space-y-4 self-start lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
