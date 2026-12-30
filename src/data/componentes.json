@@ -1,0 +1,69 @@
+[
+  {
+    "id": "procesador",
+    "nombre": "Procesador",
+    "piezas": [
+      {"id": "cpu-1", "nombre": "AMD Ryzen 5 7600", "precio": 155, "gama": "entrada", "caracteristicas": ["6 núcleos / 12 hilos", "Socket AM5", "65 W"], "socket": "AM5", "consumo": 65},
+      {"id": "cpu-2", "nombre": "AMD Ryzen 7 7800X3D", "precio": 310, "gama": "alta", "caracteristicas": ["8 núcleos / 16 hilos", "Socket AM5", "120 W"], "socket": "AM5", "consumo": 120},
+      {"id": "cpu-3", "nombre": "Intel Core i5-12400F", "precio": 105, "gama": "entrada", "caracteristicas": ["6 núcleos / 12 hilos", "Socket LGA1700", "65 W"], "socket": "LGA1700", "consumo": 65},
+      {"id": "cpu-4", "nombre": "Intel Core i5-14600K", "precio": 205, "gama": "media", "caracteristicas": ["14 núcleos / 20 hilos", "Socket LGA1700", "125 W"], "socket": "LGA1700", "consumo": 125}
+    ]
+  },
+  {
+    "id": "placa",
+    "nombre": "Placa base",
+    "piezas": [
+      {"id": "pla-1", "nombre": "Gigabyte B650M DS3H", "precio": 100, "gama": "entrada", "caracteristicas": ["Micro-ATX", "Socket AM5", "DDR5"], "socket": "AM5", "ram": "DDR5"},
+      {"id": "pla-2", "nombre": "MSI MAG B650 Tomahawk WiFi", "precio": 165, "gama": "media", "caracteristicas": ["ATX", "Socket AM5", "DDR5, WiFi"], "socket": "AM5", "ram": "DDR5"},
+      {"id": "pla-3", "nombre": "ASUS Prime B760M-A D4", "precio": 95, "gama": "entrada", "caracteristicas": ["Micro-ATX", "Socket LGA1700", "DDR4"], "socket": "LGA1700", "ram": "DDR4"},
+      {"id": "pla-4", "nombre": "MSI PRO Z790-P WiFi", "precio": 180, "gama": "alta", "caracteristicas": ["ATX", "Socket LGA1700", "DDR5, WiFi"], "socket": "LGA1700", "ram": "DDR5"}
+    ]
+  },
+  {
+    "id": "ram",
+    "nombre": "Memoria RAM",
+    "piezas": [
+      {"id": "ram-1", "nombre": "Corsair Vengeance LPX 16 GB", "precio": 40, "gama": "entrada", "caracteristicas": ["2 x 8 GB", "DDR4", "3200 MHz"], "ram": "DDR4"},
+      {"id": "ram-2", "nombre": "Kingston Fury Beast 16 GB", "precio": 55, "gama": "entrada", "caracteristicas": ["2 x 8 GB", "DDR5", "5600 MHz"], "ram": "DDR5"},
+      {"id": "ram-3", "nombre": "Corsair Vengeance 32 GB", "precio": 90, "gama": "media", "caracteristicas": ["2 x 16 GB", "DDR5", "6000 MHz"], "ram": "DDR5"},
+      {"id": "ram-4", "nombre": "G.Skill Trident Z5 64 GB", "precio": 190, "gama": "alta", "caracteristicas": ["2 x 32 GB", "DDR5", "6000 MHz"], "ram": "DDR5"}
+    ]
+  },
+  {
+    "id": "almacenamiento",
+    "nombre": "Almacenamiento",
+    "piezas": [
+      {"id": "ssd-1", "nombre": "Kingston NV2 500 GB", "precio": 35, "gama": "entrada", "caracteristicas": ["SSD NVMe", "PCIe 4.0", "3500 MB/s"]},
+      {"id": "ssd-2", "nombre": "WD Black SN770 1 TB", "precio": 62, "gama": "media", "caracteristicas": ["SSD NVMe", "PCIe 4.0", "5150 MB/s"]},
+      {"id": "ssd-3", "nombre": "Samsung 990 Pro 2 TB", "precio": 145, "gama": "alta", "caracteristicas": ["SSD NVMe", "PCIe 4.0", "7450 MB/s"]}
+    ]
+  },
+  {
+    "id": "grafica",
+    "nombre": "Tarjeta gráfica",
+    "piezas": [
+      {"id": "gpu-1", "nombre": "AMD Radeon RX 7600", "precio": 220, "gama": "entrada", "caracteristicas": ["8 GB GDDR6", "165 W"], "consumo": 165},
+      {"id": "gpu-2", "nombre": "NVIDIA GeForce RTX 4060", "precio": 255, "gama": "entrada", "caracteristicas": ["8 GB GDDR6", "115 W"], "consumo": 115},
+      {"id": "gpu-3", "nombre": "NVIDIA GeForce RTX 4070 Super", "precio": 500, "gama": "media", "caracteristicas": ["12 GB GDDR6X", "220 W"], "consumo": 220},
+      {"id": "gpu-4", "nombre": "NVIDIA GeForce RTX 4090", "precio": 1500, "gama": "alta", "caracteristicas": ["24 GB GDDR6X", "450 W"], "consumo": 450}
+    ]
+  },
+  {
+    "id": "fuente",
+    "nombre": "Fuente",
+    "piezas": [
+      {"id": "psu-1", "nombre": "Fuente básica 400 W", "precio": 30, "gama": "entrada", "caracteristicas": ["400 W", "No modular"], "potencia": 400},
+      {"id": "psu-2", "nombre": "Corsair CX650", "precio": 58, "gama": "media", "caracteristicas": ["650 W", "80 Plus Bronze"], "potencia": 650},
+      {"id": "psu-3", "nombre": "Corsair RM850x", "precio": 115, "gama": "alta", "caracteristicas": ["850 W", "80 Plus Gold", "Modular"], "potencia": 850}
+    ]
+  },
+  {
+    "id": "caja",
+    "nombre": "Caja",
+    "piezas": [
+      {"id": "caj-1", "nombre": "Caja básica ATX", "precio": 35, "gama": "entrada", "caracteristicas": ["ATX", "1 ventilador"]},
+      {"id": "caj-2", "nombre": "NZXT H5 Flow", "precio": 75, "gama": "media", "caracteristicas": ["ATX", "2 ventiladores", "Cristal templado"]},
+      {"id": "caj-3", "nombre": "Lian Li O11 Dynamic", "precio": 125, "gama": "alta", "caracteristicas": ["ATX y E-ATX", "Doble cámara", "Cristal templado"]}
+    ]
+  }
+]
