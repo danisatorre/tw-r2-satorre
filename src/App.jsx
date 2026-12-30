@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
+import AvisosCompatibilidad from './components/AvisosCompatibilidad.jsx'
 import Resumen from './components/Resumen.jsx'
 import SeccionCategoria from './components/SeccionCategoria.jsx'
 import categorias from './data/componentes.json'
+import { comprobarCompatibilidad } from './utils/compatibilidad.js'
 import { calcularPrecios, obtenerPiezas } from './utils/presupuesto.js'
 
 export default function App() {
@@ -9,6 +11,7 @@ export default function App() {
 
   const piezas = useMemo(() => obtenerPiezas(categorias, seleccion), [seleccion])
   const precios = useMemo(() => calcularPrecios(piezas), [piezas])
+  const avisos = useMemo(() => comprobarCompatibilidad(piezas), [piezas])
 
   function elegirPieza(idCategoria, idPieza) {
     setSeleccion({ ...seleccion, [idCategoria]: idPieza })
@@ -37,6 +40,7 @@ export default function App() {
 
         <aside className="space-y-4 self-start lg:sticky lg:top-4">
           <Resumen categorias={categorias} piezas={piezas} precios={precios} />
+          <AvisosCompatibilidad avisos={avisos} />
         </aside>
       </main>
     </div>
