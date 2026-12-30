@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import AvisosCompatibilidad from './components/AvisosCompatibilidad.jsx'
 import Configuraciones from './components/Configuraciones.jsx'
+import FiltroGama from './components/FiltroGama.jsx'
 import Resumen from './components/Resumen.jsx'
 import SeccionCategoria from './components/SeccionCategoria.jsx'
 import categorias from './data/componentes.json'
@@ -13,6 +14,7 @@ const MAXIMO_GUARDADAS = 3
 export default function App() {
   const [seleccion, setSeleccion] = useState(() => leer('tw-r2-seleccion', {}))
   const [guardadas, setGuardadas] = useState(() => leer('tw-r2-guardadas', []))
+  const [gama, setGama] = useState('todas')
 
   const piezas = useMemo(() => obtenerPiezas(categorias, seleccion), [seleccion])
   const precios = useMemo(() => calcularPrecios(piezas), [piezas])
@@ -50,10 +52,12 @@ export default function App() {
 
       <main className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[1fr_22rem]">
         <div className="min-w-0 space-y-10">
+          <FiltroGama gama={gama} onCambiar={setGama} />
           {categorias.map((categoria) => (
             <SeccionCategoria
               key={categoria.id}
               categoria={categoria}
+              gama={gama}
               idElegida={seleccion[categoria.id]}
               onElegir={(idPieza) => elegirPieza(categoria.id, idPieza)}
             />
