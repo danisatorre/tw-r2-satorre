@@ -1,17 +1,22 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import AvisosCompatibilidad from './components/AvisosCompatibilidad.jsx'
 import Resumen from './components/Resumen.jsx'
 import SeccionCategoria from './components/SeccionCategoria.jsx'
 import categorias from './data/componentes.json'
+import { guardar, leer } from './utils/almacen.js'
 import { comprobarCompatibilidad } from './utils/compatibilidad.js'
 import { calcularPrecios, obtenerPiezas } from './utils/presupuesto.js'
 
 export default function App() {
-  const [seleccion, setSeleccion] = useState({})
+  const [seleccion, setSeleccion] = useState(() => leer('tw-r2-seleccion', {}))
 
   const piezas = useMemo(() => obtenerPiezas(categorias, seleccion), [seleccion])
   const precios = useMemo(() => calcularPrecios(piezas), [piezas])
   const avisos = useMemo(() => comprobarCompatibilidad(piezas), [piezas])
+
+  useEffect(() => {
+    guardar('tw-r2-seleccion', seleccion)
+  }, [seleccion])
 
   function elegirPieza(idCategoria, idPieza) {
     setSeleccion({ ...seleccion, [idCategoria]: idPieza })
@@ -39,7 +44,12 @@ export default function App() {
         </div>
 
         <aside className="space-y-4 self-start lg:sticky lg:top-4">
-          <Resumen categorias={categorias} piezas={piezas} precios={precios} />
+          <Resumen
+            categorias={categorias}
+            piezas={piezas}
+            precios={precios}
+            onReiniciar={() => setSeleccion({})}
+          />
           <AvisosCompatibilidad avisos={avisos} />
         </aside>
       </main>

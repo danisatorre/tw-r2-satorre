@@ -1,9 +1,18 @@
 import { formatearPrecio } from '../utils/precio.js'
 
-export default function Resumen({ categorias, piezas, precios }) {
+export default function Resumen({ categorias, piezas, precios, onReiniciar }) {
   return (
     <section className="rounded-lg border border-slate-700 bg-slate-800 p-4" aria-labelledby="resumen">
-      <h2 id="resumen" className="mb-3 text-lg font-semibold">Resumen</h2>
+      <div className="mb-3 flex items-center justify-between">
+        <h2 id="resumen" className="text-lg font-semibold">Resumen</h2>
+        <button
+          type="button"
+          onClick={onReiniciar}
+          className="cursor-pointer text-sm text-slate-300 underline hover:text-white"
+        >
+          Reiniciar
+        </button>
+      </div>
       <ul className="space-y-2 text-sm">
         {categorias.map(({ id, nombre }) => (
           <li key={id} className="flex justify-between gap-3">
