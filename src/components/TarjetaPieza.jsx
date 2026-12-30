@@ -1,15 +1,23 @@
 import { formatearPrecio } from '../utils/precio.js'
 
-export default function TarjetaPieza({ pieza }) {
+export default function TarjetaPieza({ pieza, elegida, onElegir }) {
+  const estilo = elegida
+    ? 'border-amber-400 bg-slate-800 ring-1 ring-amber-400'
+    : 'border-slate-700 bg-slate-800 hover:border-slate-500'
+
   return (
-    <article className="rounded-lg border border-slate-700 bg-slate-800 p-4">
-      <h3 className="font-medium">{pieza.nombre}</h3>
-      <ul className="mt-2 text-sm text-slate-400">
-        {pieza.caracteristicas.map((c) => (
-          <li key={c}>{c}</li>
-        ))}
-      </ul>
-      <p className="mt-3 font-semibold text-amber-400">{formatearPrecio(pieza.precio)}</p>
-    </article>
+    <button
+      type="button"
+      onClick={onElegir}
+      aria-pressed={elegida}
+      className={`flex flex-col rounded-lg border p-4 text-left ${estilo}`}
+    >
+      <span className="font-medium">{pieza.nombre}</span>
+      <span className="mt-2 text-sm text-slate-400">{pieza.caracteristicas.join(' · ')}</span>
+      <span className="mt-auto flex w-full items-center justify-between pt-3">
+        <span className="font-semibold text-amber-400">{formatearPrecio(pieza.precio)}</span>
+        {elegida && <span className="text-sm text-amber-400">Elegida</span>}
+      </span>
+    </button>
   )
 }
